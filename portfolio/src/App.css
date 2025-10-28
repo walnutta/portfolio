@@ -1,0 +1,188 @@
+
+body, html, #root {
+  margin: 0;
+  font-family: "Cascadia Code";
+  background-color:#F6F7EB;
+  color: #3F88C5;
+  height:100%;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  background-color: #3F88C5;
+  color: #F6F7EB;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  font-family: "Cascadia Mono";
+  font-size: 10px;
+  line-height: normal;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width:auto;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top:auto;
+}
+
+main {
+  flex: 1; /* pushes footer to bottom */
+}
+
+
+div {
+  text-align: center;
+}
+
+p {
+  font-size: 1.5rem;
+}
+main {
+  flex: 1; /* pushes footer to bottom */
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center; /* center both logo + links vertically */
+  padding: 25px 45px;
+  color: #393E41;
+  font-family: 'Montserrat', sans-serif;
+
+  transition: 0.3s ease; /* smooth transition */
+  z-index: 100;
+}
+
+.navbar.scrolled {
+  background: linear-gradient(180deg, rgba(246, 247, 235, 1) 20%, rgba(57, 62, 65, 0) 100%);
+  box-shadow: 0 0px 0px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.navbar.scrolled::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: blur(30px); 
+  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
+  -webkit-backdrop-filter: blur(30px); 
+  pointer-events: none; /* Allow clicks to pass through */
+  z-index: -1;  /*z-index: -1  ← Behind everything*/
+}
+
+
+
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: 37px;
+  font-weight: 800;
+  line-height: 0.88;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center; 
+  gap: 90px;
+  padding-right: 27px;
+  flex-shrink: 0;
+  font-size: 17px;
+}
+
+.nav-buttons a {
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 500;
+  color: inherit;   /* inherits from navbar*/
+}
+.nav-buttons a:visited {
+  color: inherit; /* prevents purple visited color */
+}
+.nav-buttons a:hover, a:active {
+  color: #E94F37;
+}
+
+.nav-buttons a:active {
+  font-weight: 700;
+}
+
+footer {
+  background-color: #3F88C5;
+  color: #F6F7EB;
+  text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
+  font-family: "Cascadia Mono";
+  font-size: 10px;
+  line-height: normal;
+  letter-spacing: 1px;
+  display: flex;
+  
+  justify-content: center;
+  align-items: center;
+  width:auto;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top:auto;
+}
+
+
+.main-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px; /* adjust this to control space between circle and text */
+  padding: 51px 100px;
+  height: 500px;
+}
+
+.circle-img img {
+  width: 277px;
+  flex-shrink: 0;
+}
+.hello h2 {
+  position:absolute;
+  left:440px;
+  top:130px;
+  font-size: 67px;
+  color: #3F88C5;
+  font-family: "Cascadia Code";
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+
+}
+
+.greet {
+  color: #3F88C5;
+  font-size: 29px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 1.65px;
+  text-align: left;
+  max-width: 500px;
+  margin-top: 76px;
+}
+
+.cursor {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
