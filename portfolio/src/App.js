@@ -1,9 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Projects from './pages/Projects';
-import About from './pages/About';
-import Contact from './pages/Contact';
+import Navbar from './components/Navbar.js';
+import Projects from './pages/Projects.js';
+import About from './pages/About.js';
+import Contact from './pages/Contact.js';
 import './App.css';
 
 function Greeting({ onComplete }) {
