@@ -746,7 +746,6 @@ opacity: 0.85;
   transform: rotate(-45deg) translate(7px, -7px);
 }
 
-/* Mobile screens (≤ 768px) */
 @media (max-width: 768px) {
   .projects-page {
     width: 100%;
@@ -767,24 +766,30 @@ opacity: 0.85;
   .repo-separator {
     margin: 0 10px;
   }
+
+  /* Fixed hello section - removed negative margin */
   .hello {
     width: 100%;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    margin-top: -100px; /* Increased from -80px to move it higher */
+    margin-top: 20px; /* Changed from -100px to positive value */
   }
 
+  .hello h2 {
+    font-size: 48px; /* Added responsive sizing */
+    margin-top: 0;
+  }
 
+  /* Fixed greet section - removed negative margin */
   .greet {
-    font-size: 20px;
+    font-size: 18px;
     max-width: 100%;
     text-align: left;
-    left: auto;
-    margin-top: -70px;
+    left: 0; /* Changed from auto */
+    margin-top: 10px; /* Changed from -70px to positive value */
     align-self: flex-start;
   }
-
 
   .navbar {
     padding: 18px 24px;
@@ -798,14 +803,14 @@ opacity: 0.85;
 
   .main-content {
     flex-direction: column;
-    align-items: flex-end;
-    gap: 0;
-    padding: 10px 20px;  
-
+    align-items: center; /* Changed from flex-end to center */
+    gap: 30px; /* Changed from 0 to give space */
+    padding: 20px;  
   }
 
   .circle-img {
-    align-self: flex-end;
+    align-self: center; /* Changed from flex-end */
+    order: -1; /* Move image above text */
   }
 
   .circle-img img {
@@ -814,6 +819,7 @@ opacity: 0.85;
 
   .home-buttons {
     margin-left: 0;
+    margin-top: 20px;
   }
 
   .glass-button {
@@ -858,6 +864,7 @@ opacity: 0.85;
     margin-left: 0;
     padding: 10px;
   }
+
   .hamburger {
     display: flex;
   }
@@ -904,50 +911,46 @@ opacity: 0.85;
 
   .projects-right {
     margin-top: 120px;
-
   }
 
   .repo-row {
     width: 100%;
   }
-
-
 }
 
 
-/* Small mobile (≤ 480px) */
+
+
 @media (max-width: 480px) {
-
-  .home-scale {
-    transform: scale(0.80);     /* shrink whole block */
-    transform-origin: top center;
-  }
-
   .main-content {
-    padding-top: 0;             /* tighten spacing */
+    padding: 20px;
+    gap: 20px;
   }
 
   .hello h2 {
-    font-size: 28px;            /* slight adjustment */
-    margin-top: -20px;
+    font-size: 36px;
+    margin-top: 0;
   }
 
   .greet {
-    font-size: 15px;
-    max-width: 90%;
+    font-size: 16px;
+    max-width: 100%;
+    left: 0;
+    margin-top: 10px;
   }
 
   .circle-img img {
-    width: 160px;               /* shrink profile image */
+    width: 180px;
   }
 
   .home-buttons {
-    margin-top: 20px;           /* give breathing room */
+    margin-top: 25px;
+    gap: 15px;
   }
 
   .glass-button {
-    padding: 6px 24px;
-    font-size: 13px;
+    padding: 8px 28px;
+    font-size: 14px;
   }
 
   .timeline-title {
@@ -961,6 +964,7 @@ opacity: 0.85;
   .timeline-content p {
     font-size: 0.85rem;
   }
+
   .projects-left {
     font-size: 1.2rem;
   }
@@ -975,16 +979,11 @@ opacity: 0.85;
 
   .repo-languages {
     font-size: 0.75rem !important;
-    white-space: nowrap; /* prevent wrap */
+    white-space: nowrap;
   }
-  .projects-left {
-    transform: scale(0.85);
-    transform-origin: top left;
-  }
-  
-  /* Scale the carousel itself */
+
   .carousel-container {
-    transform: scale(0.85);
+    transform: scale(0.9);
     transform-origin: top center;
   }
 
@@ -1000,7 +999,6 @@ opacity: 0.85;
     font-size: 12px !important;
   }
 }
-
 
 
 .hidden-before-fade {
