@@ -383,136 +383,211 @@ opacity: 1; /* At the end, fully opaque */
 }
 }
 
+/* Resume Modal Styles */
+.resume-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+  animation: fadeIn 0.3s ease;
+}
+
+.resume-modal-content {
+  width: 85%;
+  max-width: 1500px;        
+  height: 100vh;
+  background-color: #2a2a2a;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.resume-modal-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 12px 20px;
+  background: #111;
+  border-bottom: 1px solid #333;
+}
+
+
+.resume-download-btn,
+.resume-close-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.resume-download-btn {
+  background-color: #4372FF;
+  color: white;
+}
+
+.resume-download-btn:hover {
+  background-color: #3461e6;
+  transform: translateY(-1px);
+}
+
+.resume-close-btn {
+  background-color: #444;
+  color: white;
+  font-size: 18px;
+  padding: 8px 12px;
+}
+
+.resume-close-btn:hover {
+  background-color: #E94F37;
+}
+
+.resume-pdf-container {
+  flex: 1;
+  background: #000;
+}
+
+.resume-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Fade-out and blur page behind modal */
+body.modal-open {
+  overflow: hidden; /* Prevent background scroll */
+}
+
+body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
+  filter: blur(4px) brightness(0.6);
+  transition: filter 0.25s ease;
+}
+
+.disable-magnet .magnet {
+  transform: none !important;
+  transition: none !important;
+}
+
+
+
+/* Projects section - base styles */
 .projects-page {
-width: 95%;
-}
-
-.projects-container {
-width: 90%;
-max-width: 1100px;
-padding: 30px 30px;
-}
-
-.projects-title {
-margin-bottom: 40px;
-font-size: 2rem;
-font-weight: 700;
-}
-
-.projects-carousel {
-height: 100px;
-position: relative;
-margin-bottom: 40px;
-}
-
-/* More projects section */
-.more-projects {
-margin-top: 40px;
-}
-
-.more-projects-title {
-margin-bottom: 16px;
-font-size: 1.4rem;
-}
-.project-grid {
-display:flex;
-}
-.projects-left {
-font-size:1.5rem;
-color:#e2e2e2fc;
-flex: 1; 
-}
-.projects-right{
-flex: 1.5; 
-color:#e2e2e2e6;
-margin-left:20vh;
-}
-.projects-left, .projects-right {
-box-sizing: border-box; /* Include padding in element's total width */
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0;
 }
 
 .projects-grid {
-display: flex;
-margin-top: 55px;
+  display: flex;
+  gap: 80px; 
+  margin-top: 55px;
+  align-items: flex-start;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  width: 90%;
+}
+.projects-left {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.5rem;
+  color: #e2e2e2fc;
+}
+
+.projects-right {
+  flex: 1;
+  color: #e2e2e2e6;
 }
 
 .projects-carousel {
-margin-top: 40px;
+  margin-top: 40px;
+  height: 100px;
+  position: relative;
 }
 
 .more-projects {
-margin-top: 0;
+  margin-top: 0;
 }
 
 .more-projects-title {
-margin-bottom: 20px;
+  margin-bottom: 20px;
+  font-size: 1.4rem;
 }
 
 .repo-list {
-display: flex;
-flex-direction: column;
-gap: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
-.repo-list a:hover,
-.repo-list a:active {
-color: #e0632d;
-}
-.repo-item {
-display: flex;
-align-items: center;
-/* gap: 15px; */
-/* padding: 20px 0; */
-margin:20px;
-}
+
 .repo-row {
-text-decoration: none;    /* removes underline */
-color: inherit;           /* keeps your normal text colors */
-display: block;      
-border-radius: 5%;   
-width:70%;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border-radius: 8px;
+  width: 85%;
+  transition: background 0.2s ease;
 }
 
 .repo-row:visited {
-color: inherit;           /* prevents purple visited links */
+  color: inherit;
 }
 
 .repo-row:hover {
-background:#100e16d7; /* optional hover highlight */
+  background: #100e16d7;
 }
 
 .repo-row:active {
-background: #100e16d7;  /* pressed effect */
+  background: #100e16d7;
+}
+
+.repo-item {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  gap: 15px;
 }
 
 .repo-icon {
-font-size: 24px;
-}
-
-
-
-.repo-name {
-margin: 0;
-font-size: 1.1rem;
+  font-size: 24px;
+  flex-shrink: 0;
 }
 
 .repo-info {
-display: flex;
-align-items: center;
-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; 
+  width: 100%;
+}
+
+.repo-name {
+  margin: 0;
+  font-size: 1.1rem;
+  flex-shrink: 0;
 }
 
 .repo-languages {
-margin-left: auto;  /* pushes to right */
-color: #e48457;
-font-size: 0.9rem;
-}
-.repo-languages a:hover {
-color:#687074;
+  margin-left: auto;
+  color: #e48457;
+  font-size: 0.9rem;
 }
 
 .repo-separator {
-height: 1px;
-background-color: rgba(255, 255, 255, 0.1);
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+  margin: 0 20px;
 }
 
 .timeline {
@@ -572,57 +647,86 @@ opacity: 0.85;
 /* =========================================================
    RESPONSIVE BREAKPOINTS
    ========================================================= */
-
-/* Tablet and small laptop screens (≤ 1024px) */
-@media (max-width: 1024px) {
-
-  main {
-    padding: 20px;
-  }
-
-  .main-content {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 25px;
-    padding: 30px 20px;
-  }
-
-  .circle-img img {
-    width: 220px;
-  }
-
-  .hello h2 {
-    font-size: 48px;
-  }
-
-  .greet {
-    left: 0;
-    font-size: 18px;
-    max-width: 90%;
-    text-align: center;
-  }
-
-  .projects-grid {
-    flex-direction: column;
-    margin-left: 0;
-    gap: 40px;
-  }
-
-  .projects-left,
-  .projects-right {
-    margin-left: 0;
-    flex: none;
-  }
-
-  .repo-row {
-    width: 100%;
-  }
+.home-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: nowrap; /* never stack */
+  margin-top: 35px; 
+}
+/* Hamburger menu - hidden by default */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  z-index: 101;
 }
 
+.hamburger-line {
+  width: 25px;
+  height: 3px;
+  background-color: #4372FF;
+  transition: all 0.3s ease;
+  border-radius: 2px;
+}
+
+.hamburger-line.open:nth-child(1) {
+  transform: rotate(45deg) translate(8px, 8px);
+}
+
+.hamburger-line.open:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-line.open:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
 
 /* Mobile screens (≤ 768px) */
 @media (max-width: 768px) {
+  .projects-page {
+    width: 100%;
+  }
+
+  .projects-grid {
+    margin-top: 20px;
+  }
+
+  .projects-left {
+    font-size: 1.3rem;
+  }
+
+  .more-projects-title {
+    font-size: 1.2rem;
+  }
+
+  .repo-separator {
+    margin: 0 10px;
+  }
+  .hello {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: -100px; /* Increased from -80px to move it higher */
+  }
+
+
+  .greet {
+    font-size: 20px;
+    max-width: 100%;
+    text-align: left;
+    left: auto;
+    margin-top: -70px;
+    align-self: flex-start;
+  }
+
 
   .navbar {
     padding: 18px 24px;
@@ -634,17 +738,29 @@ opacity: 0.85;
     padding-right: 0;
   }
 
-  .hello h2 {
-    font-size: 40px;
+  .main-content {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+    padding: 10px 20px;  
+
+  }
+
+  .circle-img {
+    align-self: flex-end;
   }
 
   .circle-img img {
-    width: 180px;
+    width: 230px;
   }
 
-  .greet {
-    font-size: 17px;
-    max-width: 100%;
+  .home-buttons {
+    margin-left: 0;
+  }
+
+  .glass-button {
+    margin-left: 0;
+    margin-right: 10px;
   }
 
   /* About page responsiveness */
@@ -684,96 +800,6 @@ opacity: 0.85;
     margin-left: 0;
     padding: 10px;
   }
-}
-
-
-/* Small mobile (≤ 480px) */
-@media (max-width: 480px) {
-
-  .hello h2 {
-    font-size: 32px;
-  }
-
-  .circle-img img {
-    width: 150px;
-  }
-
-  .greet {
-    font-size: 15px;
-    letter-spacing: 1px;
-  }
-
-  .glass-button {
-    padding: 8px 30px;
-    font-size: 14px;
-  }
-
-  .projects-title {
-    font-size: 1.5rem;
-  }
-
-  .timeline-title {
-    font-size: 1.4rem;
-  }
-
-  .timeline-content h3 {
-    font-size: 1rem;
-  }
-
-  .timeline-content p {
-    font-size: 0.85rem;
-  }
-
-  .repo-name {
-    font-size: 1rem;
-  }
-
-  .repo-languages {
-    font-size: 0.8rem;
-  }
-}
-.home-buttons {
-  display: flex;
-  flex-direction: row;
-  gap: 20px;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: nowrap; /* never stack */
-}
-/* Hamburger menu - hidden by default */
-.hamburger {
-  display: none;
-  flex-direction: column;
-  gap: 5px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  z-index: 101;
-}
-
-.hamburger-line {
-  width: 25px;
-  height: 3px;
-  background-color: #4372FF;
-  transition: all 0.3s ease;
-  border-radius: 2px;
-}
-
-.hamburger-line.open:nth-child(1) {
-  transform: rotate(45deg) translate(8px, 8px);
-}
-
-.hamburger-line.open:nth-child(2) {
-  opacity: 0;
-}
-
-.hamburger-line.open:nth-child(3) {
-  transform: rotate(-45deg) translate(7px, -7px);
-}
-
-/* Mobile menu styles */
-@media (max-width: 768px) {
   .hamburger {
     display: flex;
   }
@@ -804,5 +830,137 @@ opacity: 0.85;
   .nav-buttons a {
     font-size: 24px;
     font-weight: 600;
+  }
+
+  .projects-grid {
+    flex-direction: column;
+    margin-top: 40px;
+  }
+
+  .projects-left,
+  .projects-right {
+    margin-left: 0;
+    flex: none;
+    width: 100%;
+  }
+
+  .projects-right {
+    margin-top: 120px;
+
+  }
+
+  .repo-row {
+    width: 100%;
+  }
+
+
+}
+
+
+/* Small mobile (≤ 480px) */
+@media (max-width: 480px) {
+
+  .home-scale {
+    transform: scale(0.80);     /* shrink whole block */
+    transform-origin: top center;
+  }
+
+  .main-content {
+    padding-top: 0;             /* tighten spacing */
+  }
+
+  .hello h2 {
+    font-size: 28px;            /* slight adjustment */
+    margin-top: -20px;
+  }
+
+  .greet {
+    font-size: 15px;
+    max-width: 90%;
+  }
+
+  .circle-img img {
+    width: 160px;               /* shrink profile image */
+  }
+
+  .home-buttons {
+    margin-top: 20px;           /* give breathing room */
+  }
+
+  .glass-button {
+    padding: 6px 24px;
+    font-size: 13px;
+  }
+
+  .timeline-title {
+    font-size: 1.4rem;
+  }
+
+  .timeline-content h3 {
+    font-size: 1rem;
+  }
+
+  .timeline-content p {
+    font-size: 0.85rem;
+  }
+  .projects-left {
+    font-size: 1.2rem;
+  }
+
+  .repo-icon {
+    font-size: 20px;
+  }
+
+  .repo-name {
+    font-size: 1rem;
+  }
+
+  .repo-languages {
+    font-size: 0.75rem !important;
+    white-space: nowrap; /* prevent wrap */
+  }
+  .projects-left {
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+  
+  /* Scale the carousel itself */
+  .carousel-container {
+    transform: scale(0.85);
+    transform-origin: top center;
+  }
+
+  .carousel-item {
+    padding: 10px !important;
+  }
+
+  .carousel-item-title {
+    font-size: 14px !important;
+  }
+
+  .carousel-item-description {
+    font-size: 12px !important;
+  }
+}
+
+
+
+.hidden-before-fade {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.fade-in-top {
+  animation: fadeInFromTop 0.8s ease forwards;
+}
+
+@keyframes fadeInFromTop {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

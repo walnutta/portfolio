@@ -17,7 +17,7 @@ function About() {
           <TypingEffect
             text="Hi, I'm Nhi"
             startTyping={true}
-            speed={80}
+            speed={85}
             useStorage={false}
             onDone={() => setTypingDone(true)}   // ← trigger fade
           />
