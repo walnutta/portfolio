@@ -12,17 +12,17 @@ function Contact() {
 
       <h1 className="contact-title">Contact Me</h1>
 
-      <form name="contact"method="POST"data-netlify="true"className="contact-form">
+      <form name="contact"method="POST" data-netlify="true" className="contact-form">
    
-        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="form-name" value="contact"/>
         <label>
           Name:
-          <input type="text" name="name" required />
+          <input type="text" name="name" required/>
         </label>
 
         <label>
           Email:
-          <input type="email" name="email" required />
+          <input type="email" name="email" required/>
         </label>
         <label>
           Message:
