@@ -9,6 +9,7 @@ function About() {
   const [typingDone, setTypingDone] = useState(false);
 
   return (
+    <div className="about-bg-overlay">
     <div className="about-container">
 
       {/* HEADER — types out */}
@@ -99,6 +100,7 @@ function About() {
         </section>
 
       </div>
+    </div>
     </div>
   );
 }
