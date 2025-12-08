@@ -774,6 +774,7 @@ opacity: 0.85;
     flex-direction: column;
     align-items: flex-start;
     margin-top: 20px; /* Changed from -100px to positive value */
+    margin-bottom:20px;
   }
 
   .hello h2 {
@@ -787,7 +788,7 @@ opacity: 0.85;
     max-width: 100%;
     text-align: left;
     left: 0; /* Changed from auto */
-    margin-top: 10px; /* Changed from -70px to positive value */
+    margin-top: 50px; /* Changed from -70px to positive value */
     align-self: flex-start;
   }
 
