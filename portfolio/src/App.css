@@ -1319,7 +1319,7 @@ body.modal-open {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('portfolio/public/bg.jpg'); /* Note: starts with / for public folder */
+  background-image: url('/bg.jpg'); /* Note: starts with / for public folder */
   background-size: cover;
   background-position: center;
   opacity: 0.3;
@@ -1329,4 +1329,4 @@ body.modal-open {
 .about-content {
   position: relative;
   z-index: 1;
-} 
+}
