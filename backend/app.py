@@ -9,6 +9,15 @@ CORS(app)
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "walnutta")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 
+@app.route('/', methods=['GET'])
+def home():
+    return jsonify({
+        "message": "GitHub Portfolio API",
+        "endpoints": {
+            "/repos": "Get recent repositories"
+        }
+    })
+
 @app.route('/repos', methods=['GET'])
 def repos():
     headers = {}
@@ -19,7 +28,7 @@ def repos():
     
     try:
         r = requests.get(url, headers=headers)
-        r.raise_for_status()  # Raise error for bad status codes
+        r.raise_for_status()
         data = r.json()
         
         # Check if data is actually a list
@@ -34,7 +43,13 @@ def repos():
             # Fetch languages for this repo
             lang_url = f"https://api.github.com/repos/{GITHUB_USERNAME}/{repo['name']}/languages"
             lang_r = requests.get(lang_url, headers=headers)
-            languages = lang_r.json() if lang_r.status_code == 200 else {}
+            
+            languages = {}
+            if lang_r.status_code == 200:
+                try:
+                    languages = lang_r.json()
+                except:
+                    languages = {}
             
             # Get list of language names
             language_list = list(languages.keys()) if isinstance(languages, dict) else []
@@ -44,6 +59,7 @@ def repos():
                 "name": repo["name"],
                 "url": repo["html_url"],
                 "updated_at": repo.get("updated_at", ""),
+                "description": repo.get("description", "No description"),
                 "languages": language_string
             })
 
