@@ -9,7 +9,7 @@ function Projects() {
   const [allRepos, setAllRepos] = useState([]);
 
   const containerRef = useRef(null); // ← FIXED
-  const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+  const API_URL = process.env.REACT_APP_API_URL || "https://nguy1348.onrender.com";
   useEffect(() => {
       fetch(`${API_URL}/repos`)
       .then((res) => res.json())
