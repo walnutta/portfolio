@@ -9,9 +9,9 @@ function Projects() {
   const [allRepos, setAllRepos] = useState([]);
 
   const containerRef = useRef(null); // ← FIXED
-
+  const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
   useEffect(() => {
-    fetch("/repos")
+      fetch(`${API_URL}/repos`)
       .then((res) => res.json())
       .then((data) => {
         const first3 = data.slice(0, 3);
