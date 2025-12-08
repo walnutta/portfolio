@@ -6,9 +6,8 @@ import os
 app = Flask(__name__)
 CORS(app)
 
-
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "walnutta")
-GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")  # Optional: for higher rate limits
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
 
 @app.route('/repos', methods=['GET'])
 def repos():
@@ -17,31 +16,44 @@ def repos():
         headers["Authorization"] = f"token {GITHUB_TOKEN}"
     
     url = f"https://api.github.com/users/{GITHUB_USERNAME}/repos"
-    r = requests.get(url, headers=headers)
-    data = r.json()
-
-    # Sort 3 most recent
-    data = sorted(data, key=lambda x: x["updated_at"], reverse=True)[:7]
-
-    clean = []
-    for repo in data:
-        # Fetch languages for this repo
-        lang_url = f"https://api.github.com/repos/{GITHUB_USERNAME}/{repo['name']}/languages"
-        lang_r = requests.get(lang_url, headers=headers)
-        languages = lang_r.json()
+    
+    try:
+        r = requests.get(url, headers=headers)
+        r.raise_for_status()  # Raise error for bad status codes
+        data = r.json()
         
-        # Get list of language names
-        language_list = list(languages.keys()) if isinstance(languages, dict) else []
-        language_string = ", ".join(language_list) if language_list else "No languages"
+        # Check if data is actually a list
+        if not isinstance(data, list):
+            return jsonify({"error": "Unexpected response from GitHub", "details": data}), 500
         
-        clean.append({
-            "name": repo["name"],
-            "url": repo["html_url"],
-            "updated_at": repo["updated_at"],
-            "languages": language_string  # Changed from "language" to "languages"
-        })
+        # Sort and get top 7
+        data = sorted(data, key=lambda x: x.get("updated_at", ""), reverse=True)[:7]
 
-    return jsonify(clean)
+        clean = []
+        for repo in data:
+            # Fetch languages for this repo
+            lang_url = f"https://api.github.com/repos/{GITHUB_USERNAME}/{repo['name']}/languages"
+            lang_r = requests.get(lang_url, headers=headers)
+            languages = lang_r.json() if lang_r.status_code == 200 else {}
+            
+            # Get list of language names
+            language_list = list(languages.keys()) if isinstance(languages, dict) else []
+            language_string = ", ".join(language_list) if language_list else "No languages"
+            
+            clean.append({
+                "name": repo["name"],
+                "url": repo["html_url"],
+                "updated_at": repo.get("updated_at", ""),
+                "languages": language_string
+            })
+
+        return jsonify(clean)
+    
+    except requests.exceptions.RequestException as e:
+        return jsonify({"error": "Failed to fetch from GitHub", "details": str(e)}), 500
+    except Exception as e:
+        return jsonify({"error": "Internal server error", "details": str(e)}), 500
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port, debug=True)
