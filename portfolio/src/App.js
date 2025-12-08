@@ -129,7 +129,7 @@ function App() {
         <Route path="/contact" element={<Contact/>}/>
       </Routes>
       <footer className="footer">
-      © 2025 walnutta
+        © walnutta’s portfolio. All rights reserved
       </footer>
     </div>
   </Router>

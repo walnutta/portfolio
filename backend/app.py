@@ -1,8 +1,11 @@
 from flask import Flask, jsonify
+from flask_cors import CORS
 import requests
 import os
 
 app = Flask(__name__)
+CORS(app)
+
 
 GITHUB_USERNAME = os.getenv("GITHUB_USERNAME", "walnutta")
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")  # Optional: for higher rate limits

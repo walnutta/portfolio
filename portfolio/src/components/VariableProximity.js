@@ -1,3 +1,10 @@
+//
+//
+// Code from ReactBits by davidhdev at reactbits.dev
+//
+//
+
+
 import { forwardRef, useMemo, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
 

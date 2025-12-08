@@ -1,3 +1,12 @@
+//
+//
+// Code from ReactBits by davidhdev at reactbits.dev
+//
+//
+
+
+
+
 import { useEffect, useState, useRef } from 'react';
 import { motion, useMotionValue, useTransform } from 'motion/react';
 // replace icons with your own if needed

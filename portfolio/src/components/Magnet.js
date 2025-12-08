@@ -1,3 +1,10 @@
+//
+//
+// Code from ReactBits by davidhdev at reactbits.dev
+//
+//
+
+
 import { useState, useEffect, useRef } from 'react';
 
 const Magnet = ({

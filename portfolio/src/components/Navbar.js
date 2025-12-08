@@ -34,10 +34,11 @@ export default function Navbar() {
     <nav className="navbar" ref={navRef}>
       
       <h2 className="logo">
-        <span
-          ref={containerRef}
-          style={{ position: 'relative', display: 'inline-block' }}>
-          
+        
+     <span
+        ref={containerRef}
+        style={{ position: "relative", display: "inline-block" }}>
+        <Link to="/" style={{ textDecoration: "none", color: "inherit" }}>
           <VariableProximity
             label={"NhiNguyen"}
             className="variable-proximity-demo"
@@ -47,7 +48,8 @@ export default function Navbar() {
             radius={120}
             falloff="linear"
           />
-        </span>
+        </Link>
+      </span>
       </h2>
 
       <button className="hamburger" onClick={toggleMenu} aria-label="Toggle menu">
