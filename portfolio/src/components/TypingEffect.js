@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 
+
 function TypingEffect({
   text,
   speed = 80,

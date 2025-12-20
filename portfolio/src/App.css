@@ -7,9 +7,9 @@
 body, html, #root {
   margin: 0;
   font-family: "Google Sans Flex";
-  background-color: #1e1e1e;
+  background: linear-gradient(#1e1e1e, #2a2b3dc2);
   color: #4372FF;
-  height: 100%;
+  height: auto;
 }
 
 .App {
@@ -52,9 +52,9 @@ p {
   left: 0;
   right: 0;
   bottom: 0;
-  backdrop-filter: blur(30px);
-  mask-image: linear-gradient(to bottom, black 0%, transparent 100%);
-  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(40px);
+  mask-image: linear-gradient(to bottom, rgba(7, 9, 10, 0) 2%, transparent 100%);
+  -webkit-backdrop-filter: blur(40px);
   pointer-events: none;
   z-index: -1;
 }
@@ -91,7 +91,7 @@ p {
 }
 
 .nav-buttons a:hover, a:active {
-  color: #E94F37;
+  color: #f3485f;
 }
 
 .nav-buttons a:active {
@@ -160,6 +160,14 @@ footer {
 @keyframes blink {
   0%, 50% { opacity: 1; }
   51%, 100% { opacity: 0; }
+}
+
+.intro h3 {
+  font-family: 'Google Sans Flex', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #f3485f;
 }
 
 .carousel-container {
@@ -577,14 +585,14 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
 .timeline-title {
   font-size: 2rem;
   margin-bottom: 25px;
-  color: #4372FF;
+  color: #f3485f;
 }
 
 .timeline-container {
   display: flex;
   flex-direction: column;
   gap: 25px;
-  border-left: 2px solid #4372FF55;
+  border-left: 2px solid #a92839be;
   padding-left: 20px;
 }
 
@@ -600,14 +608,14 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   top: 6px;
   width: 12px;
   height: 12px;
-  background: #4372FF;
+  background: #f3485f;
   border-radius: 50%;
-  box-shadow: 0 0 8px #4372FFaa;
+  box-shadow: 0 0 8px #f3485f88;
 }
 
 .timeline-date {
   font-size: 0.9rem;
-  color: #7c8cff;
+  color: #f37283;
   margin-bottom: 5px;
 }
 
@@ -805,8 +813,8 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   }
 }
 
-/* Z Flip (unfolded: 6.7" - 720 x 1680px portrait) */
-@media (min-width: 720px) and (max-width: 900px) and (orientation: portrait) {
+/* Tablets and smaller (below 1024px) */
+@media (max-width: 1023px) {
   .navbar {
     padding: 20px 30px;
   }
@@ -862,10 +870,12 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
     padding: 10px 35px;
   }
   
+  /* FIXED: Projects grid stacks vertically on smaller screens */
   .projects-grid {
     flex-direction: column;
-    gap: 40px;
+    gap: 60px;
     margin-top: 30px;
+    align-items: center;
   }
   
   .projects-left,
@@ -874,13 +884,29 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
     font-size: 1.3rem;
   }
   
+  .projects-left {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .projects-carousel {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .projects-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
   .repo-row {
     width: 100%;
   }
-  
-  .carousel-container {
-    margin-left: 0;
-  }
+
   
   .about-container {
     margin: 20px;
@@ -898,8 +924,8 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   }
 }
 
-/* iPhone 12/13/14 (390 x 844px) and similar */
-@media (min-width: 375px) and (max-width: 428px) {
+/* Mobile devices (below 768px) */
+@media (max-width: 767px) {
   .hamburger {
     display: flex;
   }
@@ -945,46 +971,30 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   }
   
   .main-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
     padding: 25px 20px;
-  }
-  
-  .circle-img {
-    order: -1;
+    gap: 25px;
   }
   
   .circle-img img {
     width: 200px;
   }
   
-  .hello {
-    width: 100%;
-  }
-  
   .hello h2 {
     font-size: 40px;
-    text-align: center;
     margin-top: 0;
   }
   
   .greet {
     font-size: 16px;
-    left: 0;
-    text-align: center;
-    max-width: 100%;
     margin-top: 10px;
   }
   
   .home-buttons {
-    flex-direction: column;
     gap: 12px;
     margin-top: 20px;
   }
   
   .glass-button {
-    margin: 0;
     padding: 10px 32px;
     font-size: 15px;
   }
@@ -994,7 +1004,6 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   }
   
   .projects-grid {
-    flex-direction: column;
     gap: 30px;
     margin-top: 25px;
     width: 100%;
@@ -1002,6 +1011,7 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   
   .projects-left {
     font-size: 1.2rem;
+    margin-bottom: 50px;
   }
   
   .projects-right {
@@ -1010,10 +1020,6 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   
   .more-projects-title {
     font-size: 1.2rem;
-  }
-  
-  .repo-row {
-    width: 100%;
   }
   
   .repo-item {
@@ -1037,10 +1043,20 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   }
   
   .carousel-container {
-    margin-left: 0;
     padding: 12px;
     transform: scale(0.95);
     transform-origin: top center;
+    margin-left: 0;
+    width: 70% !important;
+    max-width: 280px;
+    height: 180px !important; 
+  }
+  
+  .carousel-item {
+    height: 180px !important;
+    transform: scale(0.95);
+    transform-origin: top center;
+    left: 0;
   }
   
   .carousel-item-title {
@@ -1083,8 +1099,6 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   }
   
   .contact-page {
-    min-width: auto;
-    width: 100%;
     padding: 15px;
   }
   
@@ -1099,81 +1113,5 @@ body.modal-open *:not(.resume-modal-overlay):not(.resume-modal-content) {
   .resume-modal-content {
     width: 95%;
     height: 95vh;
-  }
-}
-
-/* iPhone 17 Pro (assumed similar to iPhone 15 Pro: 393 x 852px) */
-@media (min-width: 393px) and (max-width: 430px) and (min-height: 850px) {
-  .hamburger {
-    display: flex;
-  }
-  
-  .navbar {
-    padding: 18px 22px;
-  }
-  
-  .logo {
-    font-size: 26px;
-  }
-  
-  .nav-buttons {
-    position: fixed;
-    top: 0;
-    right: -100%;
-    height: 100vh;
-    width: 75%;
-    max-width: 290px;
-    background: linear-gradient(180deg, rgba(30, 30, 30, 0.98) 0%, rgba(20, 20, 20, 0.98) 100%);
-    backdrop-filter: blur(20px);
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 38px;
-    padding: 0;
-    transition: right 0.3s ease;
-    z-index: 100;
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
-  }
-  
-  .nav-buttons.mobile-open {
-    right: 0;
-  }
-  
-  .nav-buttons a {
-    font-size: 23px;
-    font-weight: 600;
-  }
-  
-  main {
-    padding: 22px;
-  }
-  
-  .main-content {
-    flex-direction: column;
-    align-items: center;
-    gap: 28px;
-    padding: 28px 22px;
-  }
-  
-  .circle-img {
-    order: -1;
-  }
-  
-  .circle-img img {
-    width: 210px;
-  }
-  
-  .hello {
-    width: 100%;
-  }
-  
-  .hello h2 {
-    font-size: 42px;
-    text-align: center;
-    margin-top: 0;
-  }
-  
-  .greet {
-    font-size: 17px;
   }
 }

@@ -3,15 +3,13 @@
 // Code from ReactBits by davidhdev at reactbits.dev
 //
 //
-
-
-
+//
+// Responsive Carousel with automatic scaling
+//
 
 import { useEffect, useState, useRef } from 'react';
 import { motion, useMotionValue, useTransform } from 'motion/react';
-// replace icons with your own if needed
 import { FiCircle, FiCode, FiFileText, FiLayers, FiLayout } from 'react-icons/fi';
-
 
 const DEFAULT_ITEMS = [
   {
@@ -51,18 +49,51 @@ const VELOCITY_THRESHOLD = 500;
 const GAP = 16;
 const SPRING_OPTIONS = { type: 'spring', stiffness: 300, damping: 30 };
 
+// Hook to get responsive scale based on screen size
+function useResponsiveScale() {
+  const [scale, setScale] = useState(1);
+
+  useEffect(() => {
+    const updateScale = () => {
+      const width = window.innerWidth;
+      
+      if (width >= 1920) {
+        setScale(1); // Large desktop
+      } else if (width >= 1024) {
+        setScale(0.95); // Laptop
+      } else if (width >= 768) {
+        setScale(0.75); // Tablet
+      } else {
+        setScale(0.70); // Small mobile
+      }
+    };
+
+    updateScale();
+    window.addEventListener('resize', updateScale);
+    return () => window.removeEventListener('resize', updateScale);
+  }, []);
+
+  return scale;
+}
+
 export default function Carousel({
   items = DEFAULT_ITEMS,
   baseWidth = 300,
+  baseHeight = 'auto',
   autoplay = false,
   autoplayDelay = 3000,
   pauseOnHover = false,
   loop = false,
   round = false
 }) {
-  const containerPadding = 16;
-  const itemWidth = baseWidth - containerPadding * 2;
-  const trackItemOffset = itemWidth + GAP;
+  const scale = useResponsiveScale();
+  const scaledWidth = baseWidth * scale;
+  const scaledHeight = baseHeight === 'auto' ? 'auto' : baseHeight * scale;
+  
+  const containerPadding = 16 * scale;
+  const itemWidth = scaledWidth - containerPadding * 2;
+  const scaledGap = GAP * scale;
+  const trackItemOffset = itemWidth + scaledGap;
 
   const carouselItems = loop ? [...items, items[0]] : items;
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -71,6 +102,7 @@ export default function Carousel({
   const [isResetting, setIsResetting] = useState(false);
 
   const containerRef = useRef(null);
+  
   useEffect(() => {
     if (pauseOnHover && containerRef.current) {
       const container = containerRef.current;
@@ -145,8 +177,9 @@ export default function Carousel({
       ref={containerRef}
       className={`carousel-container ${round ? 'round' : ''}`}
       style={{
-        width: `${baseWidth}px`,
-        ...(round && { height: `${baseWidth}px`, borderRadius: '50%' })
+        width: `${scaledWidth}px`,
+        height: scaledHeight === 'auto' ? 'auto' : `${scaledHeight}px`,
+        ...(round && { height: `${scaledWidth}px`, borderRadius: '50%' })
       }}
     >
       <motion.div
@@ -155,8 +188,8 @@ export default function Carousel({
         {...dragProps}
         style={{
           width: itemWidth,
-          gap: `${GAP}px`,
-          perspective: 1000,
+          gap: `${scaledGap}px`,
+          perspective: 1000 * scale,
           perspectiveOrigin: `${currentIndex * trackItemOffset + itemWidth / 2}px 50%`,
           x
         }}
@@ -176,7 +209,7 @@ export default function Carousel({
               className={`carousel-item ${round ? 'round' : ''}`}
               style={{
                 width: itemWidth,
-                height: round ? itemWidth : '100%',
+                height: round ? itemWidth : (scaledHeight === 'auto' ? '100%' : scaledHeight),
                 rotateY: rotateY,
                 ...(round && { borderRadius: '50%' })
               }}

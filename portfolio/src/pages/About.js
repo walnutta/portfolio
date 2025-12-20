@@ -20,7 +20,7 @@ function About() {
             startTyping={true}
             speed={85}
             useStorage={false}
-            onDone={() => setTypingDone(true)}   // ← trigger fade
+            onDone={() => setTypingDone(true)}  
           />
         </h3>
       </section>
@@ -39,7 +39,7 @@ function About() {
               }
               className="variable-proximity-demo"
               fromFontVariationSettings="'wght' 400, 'opsz' 9"
-              toFontVariationSettings="'wght' 1000, 'opsz' 40'"
+              toFontVariationSettings="'wght' 800, 'opsz' 36'"
               containerRef={introRef}
               radius={140}
               falloff="linear"
@@ -58,7 +58,7 @@ function About() {
               }
               className="variable-proximity-demo"
               fromFontVariationSettings="'wght' 400, 'opsz' 9"
-              toFontVariationSettings="'wght' 900, 'opsz' 36'"
+              toFontVariationSettings="'wght' 800, 'opsz' 36'"
               containerRef={focusRef}
               radius={120}
               falloff="linear"
